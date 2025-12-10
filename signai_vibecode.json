@@ -1,0 +1,58 @@
+{
+  "name": "SignAI Translator",
+  "version": "1.0",
+  "input": {
+    "type": "multimodal",
+    "audio": true,
+    "video": true,
+    "text": true
+  },
+  "model": "gemini-3-pro",
+  "pipeline": [
+    {
+      "id": "speech_to_text",
+      "type": "audio.transcribe",
+      "params": {
+        "language": "pl"
+      }
+    },
+    {
+      "id": "text_to_gloss",
+      "type": "text.classify",
+      "params": {
+        "labels": [
+          "DAY",
+          "GOOD",
+          "HOW",
+          "YOU",
+          "HELP",
+          "ME"
+        ]
+      }
+    },
+    {
+      "id": "gesture_recognition",
+      "type": "video.analyze",
+      "params": {
+        "mode": "handpose"
+      }
+    },
+    {
+      "id": "avatar_motion",
+      "type": "function",
+      "source": "return generateAvatarMotion(input);"
+    },
+    {
+      "id": "response",
+      "type": "text.generate",
+      "params": {
+        "style": "natural"
+      }
+    }
+  ],
+  "output": {
+    "avatar": true,
+    "text": true,
+    "audio": true
+  }
+}
